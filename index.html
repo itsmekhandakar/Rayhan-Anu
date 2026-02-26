@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rayhan ❤️ Anu</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #9c2f93, #2f4b79, #a75411);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .romantic-font {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .glow {
+      box-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease;
+    }
+
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .heart {
+      position: fixed;
+      color: rgba(255, 105, 180, 0.5);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+
+    .photo {
+      transition: all 0.5s ease;
+    }
+
+    .photo:hover {
+      transform: scale(1.1) rotate(2deg);
+      box-shadow: 0 0 30px pink;
+    }
+
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- Floating Hearts -->
+<script>
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.innerHTML = "❤️";
+  heart.className = "heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  heart.style.animationDuration = Math.random() * 5 + 5 + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+}
+setInterval(createHeart, 300);
+</script>
+
+
+<!-- Hero Section -->
+<section class="min-h-screen flex flex-col justify-center items-center text-center px-4">
+
+  <h1 class="romantic-font text-6xl md:text-8xl mb-4 fade-in">
+ Dear Bowjaan ❤️ 
+  </h1>
+
+  <p class="text-xl md:text-2xl mb-6 fade-in">
+    Our Love Story
+  </p>
+
+  <p class="max-w-xl text-gray-300 fade-in">
+    From the moment I met you, my life changed forever. Every moment with you is magical, every smile of yours is my happiness.
+  </p>
+
+</section>
+
+
+<!-- Photo Gallery -->
+<section class="py-20 px-6 text-center">
+
+  <h2 class="romantic-font text-5xl mb-12 fade-in">My Best & Beautiful Memories With You</h2>
+
+  <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+    <!-- Replace with your real photos -->
+
+    <img src="anu1.jpg" class="photo rounded-2xl glow fade-in" />
+
+    <img src="anu2.jpg" class="photo rounded-2xl glow fade-in" />
+
+    <img src="anu3.jpg" class="photo rounded-2xl glow fade-in" />
+
+    <img src="anu4.jpg" class="photo rounded-2xl glow fade-in" />
+
+    <img src="anu5.jpg" class="photo rounded-2xl glow fade-in" />
+
+    <img src="anu6.jpg" class="photo rounded-2xl glow fade-in" />
+
+  </div>
+
+</section>
+
+
+<!-- Love Message -->
+<section class="py-20 text-center px-6">
+
+  <h2 class="romantic-font text-5xl mb-8 fade-in">Dear Anu</h2>
+
+  <p class="max-w-2xl mx-auto text-lg text-gray-300 fade-in">
+    You are the most beautiful person in my life. You are my happiness, my peace, my everything. I promise to love you forever, support you forever, and stay with you forever.
+  </p>
+
+</section>
+
+
+<!-- Proposal Section -->
+<section class="min-h-screen flex flex-col justify-center items-center text-center">
+
+  <h2 class="romantic-font text-6xl mb-8 fade-in">
+    Anu, Will You be Mine?
+  </h2>
+
+  <button onclick="propose()"
+    class="bg-pink-500 hover:bg-pink-600 text-white px-10 py-4 rounded-full text-2xl glow pulse">
+    Yes my Love ❤️
+  </button>
+
+  <p id="result" class="text-4xl romantic-font mt-8"></p>
+
+</section>
+
+
+<!-- Music -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+// Scroll animation
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+});
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+
+// Proposal function
+function propose() {
+
+  document.getElementById("result").innerHTML = "You Made Me The Happiest Person in the world ❤️";
+
+  confetti({
+    particleCount: 200,
+    spread: 100,
+    origin: { y: 0.6 }
+  });
+
+}
+
+</script>
+
+</body>
+</html>
